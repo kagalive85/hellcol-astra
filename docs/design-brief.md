@@ -109,4 +109,4 @@ The player must still confront Satan whichever path they took. The ending can de
 
 Before building all of Lust, put a second moving carriage alongside the train for thirty seconds. Give the player a coupler that can grab its railing or drag a boarder off balance. Make the prize a chapel car carrying a passenger who knows how to use the bell. After the first crossing, ask the player what they would risk to keep that passenger alive.
 
-[Play and build instructions](../README.md)
+[Illustrated PDF with a station map and walkthrough](The-Ninth-Rail-Design-Brief.pdf) · [Play and build instructions](../README.md)

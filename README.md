@@ -4,7 +4,7 @@
 
 ![The player on the platform beside the train at Mercy Halt](docs/platform.webp)
 
-[Read the design brief](docs/design-brief.md) for the nine-circle campaign proposal and the decisions this prototype tests. This build ends after the escape from Limbo.
+[Read the design brief](docs/design-brief.md) for the nine-circle campaign proposal and the decisions this prototype tests. This build ends after the escape from Limbo. The [illustrated PDF](docs/The-Ninth-Rail-Design-Brief.pdf) includes a station map, a walkthrough and a field guide.
 
 ## Play locally
 
