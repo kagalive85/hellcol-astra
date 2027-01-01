@@ -1,0 +1,28 @@
+{
+  "name": "hellcol-astra",
+  "version": "0.1.0",
+  "description": "The Ninth Rail — a first-person descent into Limbo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build",
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:browser": "playwright test"
+  },
+  "engines": { "node": "^22.13.0 || >=24" },
+  "dependencies": {
+    "@fontsource/cinzel": "6.0.1",
+    "@fontsource/barlow-condensed": "6.0.2",
+    "@fontsource/im-fell-english": "6.0.0",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/three": "0.188.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}
