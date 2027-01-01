@@ -1,5 +1,5 @@
 import type { Control, Journey } from './game.ts'
-import { clamp } from './layout.ts'
+import { clamp, clearShot } from './layout.ts'
 
 export interface Preferences {
   volume:number
@@ -89,21 +89,27 @@ export class Controls {
       }
     })
     canvas.addEventListener('contextmenu',e=>e.preventDefault())
+    // A second mouse button does not generate pointerdown while the first is held.
+    canvas.addEventListener('mousedown',e=>{
+      if(!current())return
+      if(e.button===0){
+        this.down('shoot')
+        if(this.freeLook&&!this.captured)this.capture()
+      }
+      if(e.button===2&&this.captured)this.down('aim')
+    })
+    window.addEventListener('mouseup',e=>{
+      if(e.button===0)this.up('shoot')
+      if(e.button===2)this.up('aim')
+    })
     canvas.addEventListener('pointerdown',e=>{
       if(!current())return
       if(e.pointerType==='touch')this.enableTouch()
-      if(e.pointerType==='mouse'&&document.pointerLockElement===canvas) {
-        if(e.button===0)this.down('shoot')
-        if(e.button===2)this.down('aim')
-        return
-      }
+      if(e.pointerType==='mouse'&&document.pointerLockElement===canvas)return
+      if(e.pointerType==='touch')e.preventDefault()
       if(this.lookPointer!==null)return
       this.lookPointer=e.pointerId
       this.previous.x=e.clientX;this.previous.y=e.clientY
-      if(e.pointerType!=='touch'&&e.button===0){
-        this.down('shoot')
-        if (this.freeLook&&!this.captured) this.capture()
-      }
       canvas.setPointerCapture(e.pointerId)
     })
     canvas.addEventListener('pointermove',e=>{
@@ -115,9 +121,7 @@ export class Controls {
     })
     const release=(e:PointerEvent)=>{
       if(this.lookPointer===e.pointerId)this.lookPointer=null
-      if(e.pointerType==='touch')return
-      if(e.button===0)this.up('shoot')
-      if(e.button===2)this.up('aim')
+      if(e.type==='pointercancel'&&e.pointerType==='mouse'){this.up('shoot');this.up('aim')}
     }
     window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release)
     let stickId:number|null=null
@@ -181,7 +185,7 @@ export class Controls {
     if(this.prefs.assist&&(this.touch||aim)){
       const enemy=game.enemies.find(e=>{
         const angle=Math.atan2(e.x-p.x,p.z-e.z)
-        return Math.cos(angle-p.yaw)>.986
+        return Math.cos(angle-p.yaw)>.986&&clearShot(p,e)
       })
       if(enemy){
         yaw*=.73;pitch*=.73

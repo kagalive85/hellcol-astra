@@ -30,6 +30,12 @@ test('title, settings, start, pause, resume and abandon',async({page})=>{
   await page.getByText('Begin Descent').click()
   await expect(page.locator('#hud')).toBeVisible({timeout:45000})
   await expect.poll(()=>page.evaluate(()=>!!document.pointerLockElement)).toBe(true)
+  // Both buttons must work even though they share a single pointer.
+  await page.mouse.down({button:'right'})
+  await page.mouse.down({button:'left'})
+  await page.mouse.up({button:'left'})
+  await expect(page.locator('#mag')).toHaveText('1')
+  await page.mouse.up({button:'right'})
   await page.keyboard.press('p')
   await page.getByRole('button',{name:'Lost tickets',exact:false}).click()
   await expect(page.getByText('Ticket 1 · Missing')).toBeVisible()

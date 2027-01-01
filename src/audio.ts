@@ -1,6 +1,10 @@
 import type { Journey, Cue } from './game.ts'
 import type { Preferences } from './input.ts'
 
+declare global {
+  interface Window { ninthAudio?:Record<string,string> }
+}
+
 const samples=['limboMusic','hunt','rail','blast','wail','whistle','bell'] as const
 type Sample=typeof samples[number]
 interface Loop { source:AudioBufferSourceNode; gain:GainNode }
@@ -38,7 +42,8 @@ export class Soundscape {
   }
   private async load(ctx:AudioContext,id:Sample) {
     try {
-      const file=await fetch(import.meta.env.BASE_URL+'audio/'+id+'.mp3')
+      const name=id+'.mp3'
+      const file=await fetch(window.ninthAudio?.[name]??import.meta.env.BASE_URL+'audio/'+name)
       if(!file.ok) return
       const buffer=await ctx.decodeAudioData(await file.arrayBuffer())
       this.loaded.set(id,buffer)

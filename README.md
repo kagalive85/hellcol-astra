@@ -41,6 +41,10 @@ Touch controls appear automatically on touch devices. Turn the device sideways, 
 
 Progress checkpoints last until you end the journey or close the page. Preferences are saved in local storage.
 
+## One-file offline build
+
+Run `npm run offline` after installing the dependencies. Open `offline/The-Ninth-Rail.html` directly in a current browser, or move that one file to another computer. It includes all art, fonts, sound and required license notices.
+
 ## Build and verify
 
 ```sh

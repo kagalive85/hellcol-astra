@@ -8,6 +8,7 @@
     "dev": "vite",
     "check": "tsc --noEmit",
     "build": "npm run check && vite build",
+    "offline": "npm run check && node scripts/standalone.mjs",
     "preview": "vite preview",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:browser": "playwright test"
