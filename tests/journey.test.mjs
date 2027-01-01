@@ -192,10 +192,38 @@ test('a dodge traverses a danger seal before impact',()=>{
   advance(j,1.34)
   assert.equal(j.marks.length,1)
   const m=j.marks[0]
+  assert.equal(j.sealTime,m.timer)
   j.player.yaw=-Math.PI/2
   press(j,{forward:1,dodge:true})
   advance(j,.28)
   assert.ok(distance(m,j.player)>m.size)
+  assert.equal(j.sealTime,0)
   advance(j,1.7)
   assert.equal(j.player.health,100)
+})
+
+test('pressing just before a bell recharge queues one ring, and an early press does not',()=>{
+  const j=new Journey()
+  j.bellCooldown=1.6
+  press(j,{bell:true})
+  advance(j,1.62)
+  assert.equal(j.bellActive,0)
+  j.bellCooldown=.4
+  press(j,{bell:true})
+  advance(j,.44)
+  assert.ok(j.bellActive>5)
+  assert.ok(j.bellCooldown>8)
+  assert.equal(j.events.filter(e=>e.cue==='bell').length,1)
+})
+
+test('both doors allow travel in both directions only at a stop',()=>{
+  for(const z of [4.65,-.2]){
+    const p=point(0,z)
+    move(p,3.2,0,false)
+    assert.ok(p.x<1.6)
+    move(p,1.75,0,true)
+    assert.ok(p.x>3.2)
+    move(p,-3,0,true)
+    assert.ok(p.x<.5)
+  }
 })

@@ -35,7 +35,7 @@ Touch controls appear automatically on touch devices. Turn the device sideways, 
 ### Survive Mercy Halt
 
 - **Ring first, then fire.** The blue spirits are immune until the bell binds them. The porters with glowing orange eyes are always vulnerable.
-- **Watch the floor.** The Stationmaster can mark your position. Leave the circle before it erupts.
+- **Watch the floor.** The Stationmaster can mark your position. Leave the red seal before the countdown ends. The warning clears when you're safe.
 - **Find the locker.** The supply cabinet opposite the carriage exit restores health and shells. Three lost tickets hold short stories you can revisit in the pause menu.
 - **Choose a relic.** The silver bell and iron shot each change the closing fight. Keep facing the passenger coach when the train pulls out.
 
@@ -71,7 +71,7 @@ The test runner uses `/usr/bin/chromium` when present. Set `CHROMIUM_PATH` to ch
 | --- | --- |
 | `src/game.ts`, `src/layout.ts` | Combat, mission state, movement, collision, routes and checkpoints |
 | `src/renderer.ts`, `src/meshes.ts`, `src/model.ts`, `src/texture.ts` | Three.js rendering, lighting, material and model helpers |
-| `src/train.ts`, `src/station.ts`, `src/outside.ts` | Train, station and landscape |
+| `src/train.ts`, `src/station.ts`, `src/passengers.ts`, `src/outside.ts` | Train, station and landscape |
 | `src/monsters.ts`, `src/weapon.ts` | Animated enemies, the shotgun and the player's hands |
 | `src/main.ts`, `src/input.ts`, `src/menu.ts`, `src/hud.ts`, `src/audio.ts` | Game loop, controls, menus, feedback and sound |
 | `tests/` | Simulation and Chromium coverage |

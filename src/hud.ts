@@ -31,7 +31,7 @@ export function createHud() {
   function paint(j:Journey,dt:number,controls:Controls,world:World) {
     const p=j.player
     duration-=dt
-    announcement.hidden=duration<=0
+    announcement.hidden=duration<=0||j.phase==='boss'
     announcement.style.opacity=String(clamp(duration*1.69,0,1))
     set(mission,j.goal)
     const target=world.marker(j)
@@ -73,8 +73,11 @@ export function createHud() {
     const item=j.action()
     action.hidden=interact.hidden=!item
     if(item)newHint(action,(touch?'':key('E')+' ')+item.label)
-    tip.hidden=j.textTime<=0
-    if (!tip.hidden)set(tip,j.text)
+    // Keep the warning in sight even while looking up at the Stationmaster.
+    const seal=j.sealTime
+    tip.classList.toggle('danger',seal>0)
+    tip.hidden=!seal&&j.textTime<=0
+    if (!tip.hidden)set(tip,seal?'Leave the seal  ·  '+(Math.ceil(seal*10)/10).toFixed(1)+'s':j.text)
     caption.hidden=j.narrativeTime<=0
     if(!caption.hidden)set(caption,'“'+j.narrative+'”')
     reticle.style.setProperty('--spread',(9-j.aim*3+j.recoil*8+j.motion*2)+'px')

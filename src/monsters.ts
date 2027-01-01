@@ -230,14 +230,41 @@ export function warningCircle(parent:T.Scene,x:number,z:number,r:number) {
   }
   const pool=mesh(g,new T.CircleGeometry(r,48),new T.MeshBasicMaterial({color:0xf4270d,transparent:true,opacity:.39,depthWrite:false}))
   pool.rotation.x=-half
+  // A rising curtain of fire makes the radius legible from eye level.
+  const flame=new T.ShaderMaterial({
+    transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,
+    uniforms:{remaining:{value:1.7}},
+    vertexShader:`
+      varying vec2 tex;
+      void main(){
+        tex=uv;
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+      }`,
+    fragmentShader:`
+      uniform float remaining;
+      varying vec2 tex;
+      void main(){
+        float h=tex.y;
+        float a=tex.x*6.283185;
+        float curl=.6*sin(8.*h+4.*remaining);
+        float wisps=sin(31.*a+curl)+.4*sin(47.*a+7.*remaining-h*3.);
+        float height=.49+.15*wisps+.21*(1.-remaining/1.7);
+        float light=(1.-smoothstep(.0,height,h))*(.46+.36*(1.-h));
+        gl_FragColor=vec4(1.,.06+.27*pow(1.-h,6.),.024,light);
+        #include <colorspace_fragment>
+      }`
+  })
+  flame.forceSinglePass=true
+  mesh(g,new T.CylinderGeometry(r,r,1.56,52,1,true),flame,0,.78,0)
   halo(g,0,.12,0,0xff391c,r*2.1,.74)
   return {g,update(t:number) {
-    g.rotation.y=t*1.2
+    flame.uniforms.remaining.value=t
+    g.rotation.y=t*.38
     edge.scale.setScalar(Math.max(.012,t/1.7))
     pool.material.opacity=.21+.088*Math.sin(t*26)
   },dispose(){
     g.removeFromParent()
     g.traverse(o=>{if(o instanceof T.Mesh)o.geometry.dispose()})
-    m.dispose();pool.material.dispose()
+    m.dispose();pool.material.dispose();flame.dispose()
   }}
 }

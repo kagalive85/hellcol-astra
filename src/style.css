@@ -182,6 +182,7 @@ kbd{min-width:1.59em;font:600 .83em var(--sans);padding:.084em .38em .125em;bord
 #action{top:64.6%;font-size:1.22em;letter-spacing:.04em;background:linear-gradient(90deg,transparent,#050e11ef 17% 83%,transparent);padding:.48em 2.7em;white-space:nowrap}
 #action kbd{margin-right:.35em}
 #tip{top:73.8%;font-size:1.17em;letter-spacing:.03em;background:#0e0f0ed9;padding:.288em .964em .357em;border-block:1px solid #dfbd7245}
+#tip.danger{color:#fff5df;background:linear-gradient(90deg,#4e100cdd,#891c0df0,#4e100cdd);border-color:#ff9667;letter-spacing:.06em;min-width:10em;font-variant-numeric:tabular-nums}
 #caption{top:81.2%;font:italic 1.18em/1.24 var(--story);text-shadow:0 0 4px #000,0 0 5px #000;max-width:50vw}
 #helpbar{top:17%;display:flex;gap:1.18em;align-items:center;letter-spacing:.032em;background:#0006;padding:.4em .84em;font-size:.91em;white-space:nowrap}
 #helpbar:empty{display:none}

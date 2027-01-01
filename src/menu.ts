@@ -31,7 +31,7 @@ function controls(touch:boolean) {
   const desc=touch?'Turn your phone sideways for a wider view.':'Without mouse capture, right-drag to look. You can also aim with the arrow keys and fire with Enter.'
   return heading('Field guide','Controls')+
     '<div class="rows twocol">'+rows.map(([name,key])=>'<div>'+name+'<kbd>'+key+'</kbd></div>').join('')+'</div>'+
-    para('Ring the bell to make ghosts solid for five seconds. Masked porters can always be shot. Step out of the Stationmaster’s red seal.')+
+    para('Ring the bell to make ghosts solid for 5.5 seconds. Masked porters can always be shot. Step out of the Stationmaster’s red seal.')+
     para(desc,'fine')+back
 }
 function settings(p:Preferences){

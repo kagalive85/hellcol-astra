@@ -51,10 +51,10 @@ function debris(parent:T.Object3D) {
   }
   return {emit,update}
 }
-export function createWorld(canvas:HTMLCanvasElement){
+export function createWorld(canvas:HTMLCanvasElement,preferDetail=false){
   const renderer=new T.WebGLRenderer({canvas,powerPreference:'high-performance',antialias:false,alpha:false})
   const software=softwareRenderer(renderer)
-  selectDetail(software)
+  selectDetail(software&&!preferDetail)
   renderer.autoClear=false
   renderer.setClearColor(0x19353c)
   const scene=new T.Scene()

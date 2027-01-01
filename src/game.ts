@@ -34,6 +34,7 @@ export type Action = { id: Item; label: string; pos: Point; index?: number }
 export type Difficulty = 'story' | 'standard' | 'dire'
 type Checkpoint = { stage:'approach'|'fuse'|'boss'|'escape'; kills:number; tickets:number[]; shots:number; hits:number; time:number; upgrade:Upgrade|null }
 type Mark = Point & { timer:number; size:number }
+const inSeal = (p:Point,m:Mark) => distance(p,m)<m.size
 
 export class Journey {
   difficulty: Difficulty = 'standard'
@@ -105,6 +106,7 @@ export class Journey {
   }
   get bellPeriod() { return this.upgrade==='chime' ? 5.7 : this.difficulty==='story' ? 7 : 9 }
   get master() { return this.enemies.find(e=>e.kind==='master') }
+  get sealTime() { return this.marks.find(m=>inSeal(this.player,m))?.timer ?? 0 }
   get danger() { return this.phase==='boss'||this.phase==='escape' }
   get goal():string {
     switch (this.phase) {
@@ -225,7 +227,6 @@ export class Journey {
     this.narrativeTime=0
     this.save('boss')
     this.spawn('master',place.boss.x,place.boss.z)
-    this.announce('Keeper of Limbo','The Stationmaster')
     this.tip('Ring the bell. Aim for the mask.',3)
   }
   leave(upgrade:Upgrade) {
@@ -392,7 +393,6 @@ export class Journey {
         }
         if(e.cooldown<=0){
           this.marks.push({x:p.x,z:p.z,timer:1.7,size:1.84})
-          this.tip('Move out of the red seal',1.55)
           this.audio('danger')
           e.cooldown=e.health<e.maxHealth*.5?3.8:4.6
           e.attack=1.7
@@ -434,7 +434,7 @@ export class Journey {
     for (const m of this.marks) {
       m.timer-=dt
       if (m.timer<=0) {
-        if(distance(m,p)<m.size) this.harm(28,m)
+        if(inSeal(p,m)) this.harm(28,m)
         this.events.push({type:'blast',x:m.x,y:.08,z:m.z,hot:true})
         this.audio('thud')
       }

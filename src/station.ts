@@ -1,3 +1,4 @@
+import { waitingRoom } from './passengers.ts'
 import { economy } from './performance.ts'
 import * as T from 'three'
 import { Builder, bronze, coal, gold, group, half, halo, iron, luminous, mesh, tau, walnut } from './meshes.ts'
@@ -189,6 +190,7 @@ function stationClock(b:Builder,x:number,y:number,z:number) {
 }
 export function createStation(parent:T.Object3D) {
   const root=group(parent)
+  const crowd=waitingRoom(root)
   const b=new Builder()
   b.sky=.81
   const inside=new Builder()
@@ -197,10 +199,15 @@ export function createStation(parent:T.Object3D) {
   const rooms=inside.finish()
   root.add(rooms)
   stationClock(b,12.55,4.21,.42)
+  for(const z of [-1.37,2.158]){
+    b.rod([12.73,2.42,z],[12.73,5.89,z],.036,bronze,6)
+    b.rod([12.71,2.14,z],[13.85,2.14,z],.045,iron,6)
+  }
   b.sign('MERCY  HALT',12.65,2.14,.387,4.76,.826,-half,'#132d2b')
   for(const z of [-8.15,9.31]){
-    b.sign('1',4.115,2.779,z,.738,.813,-half)
-    b.sign('1',4.74,2.779,z,.738,.813,half)
+    b.rod([4.42,2.79,z],[4.42,5.84,z],.047,iron,6)
+    b.sign('1',4.368,2.779,z,.738,.813,-half)
+    b.sign('1',4.47,2.779,z,.738,.813,half)
   }
   root.add(b.finish())
   const f=new Builder()
@@ -223,10 +230,10 @@ export function createStation(parent:T.Object3D) {
   })
   return (game:Journey)=>{
     root.position.z=game.stationOffset
+    crowd(game)
     root.visible=Math.abs(root.position.z)<56
     const p=game.player
     const heading=Math.sin(p.yaw)
-    rooms.visible=!economy||p.x>7||heading>-.49
     if(economy){
       // Obscured from the coach by the platform walls, apart from side-on views through exits.
       rooms.visible=p.x>5.5||heading>.24

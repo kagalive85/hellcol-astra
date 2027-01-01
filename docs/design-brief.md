@@ -45,9 +45,11 @@ A red signal stops the stolen train at a station suspended over a sea of fog. A 
 | The stowaway | In the coach, bind a shade with the bell, then fire. | Its blue veil lifts. The coach doors unlock once the train stops and the coach is clear. |
 | A dead signal | Cross the platform by either door. Take the brass fuse from the ticket counter. | A red-eyed porter can be shot immediately. A shade can follow through a wall. |
 | Last call | Cross the inner arch to the signal room. Fit the fuse in the relay. | The light changes to green, the remaining pursuers vanish, and the player's health and shells refill. |
-| The Stationmaster | Return to the platform. Bind the guardian, aim high and move out of his red floor seals. | The guardian calls a porter at half health. Breaking his hold restores the cab throttle. |
+| The Stationmaster | Return to the platform. Bind the guardian, aim high and move out of his red floor seals before the countdown ends. | The guardian calls a porter at half health. Breaking his hold restores the cab throttle. |
 | The choice | Return to the cab. Choose silver bell or iron shot. | The doors close. The camera faces down the aisle as the train pulls away. |
 | Outbound | Fight off four boarders while the station recedes. | A journey record, the collected stories and a hint of Circle II close the prototype. |
+
+Look down the platform and note the queue behind the iron fence. Turn away and look back. The passengers have moved closer. Take the fuse and most of them vanish. When the signal turns green, the platform is empty.
 
 Three optional paper tickets sit in the coach, on luggage in the hall and by a platform bench. Each gives a small recovery and a passenger's two-sentence story. The pause menu holds the stories for this journey. The supply locker aboard the train is a reliable source of health and shells.
 
@@ -56,7 +58,7 @@ Three optional paper tickets sit in the coach, on luggage in the hall and by a p
 ### Combat vocabulary
 
 - **Double barrel.** Two shots, then a break-action reload. Aim for the mask for more damage. A partially loaded gun can be topped up. If the reserve runs dry, scavenging two shells costs time.
-- **Bell.** One ring binds ghosts for 5.5 seconds and interrupts nearby attackers. The standard recharge is nine seconds from the strike. A bell ring offers a choice between protection now and a longer opening on the next attack.
+- **Bell.** One ring binds ghosts for 5.5 seconds and interrupts nearby attackers. The standard recharge is nine seconds from the strike. Do you ring to interrupt the porter in front of you, or wait for a ghost to come into shotgun range?
 - **Dodge.** A short burst in the direction of travel, or backwards from rest. Use it to leave a seal before it erupts or to reopen space in the aisle.
 - **Relics.** The silver bell shortens the recharge to 5.7 seconds. Iron shot gives approximately 81% more impact damage. Both choices take effect on the outbound leg.
 - **Recovery.** Restarts are available at the approach, station arrival, guardian fight and departure. This version keeps the journey in memory. Preferences persist locally on the device.

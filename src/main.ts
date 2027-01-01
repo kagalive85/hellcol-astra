@@ -47,7 +47,7 @@ async function firstRun(){
   sound.start()
   try{
     const [{createWorld}]=await Promise.all([import('./renderer.ts'),document.fonts.load('700 28px Cinzel')])
-    world=createWorld(canvas)
+    world=createWorld(canvas,prefs.quality==='high')
     if(game)world.update(game,0,prefs)
     if(current!=='loading')return
     show('play')
